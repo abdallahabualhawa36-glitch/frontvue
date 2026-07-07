@@ -1,117 +1,123 @@
 <template>
-<form @submit.prevent="register">
-  <div class="register-page container d-flex justify-content-center align-items-center min-vh-100">
+  <form @submit.prevent="register">
+    <div class="register-page container d-flex justify-content-center align-items-center min-vh-100">
 
-    <div class="row register-box shadow-lg">
+      <div class="row register-box shadow-lg">
 
-      <div class="col-lg-6 left-side text-white d-flex flex-column justify-content-center align-items-center">
+        <div class="col-lg-6 left-side text-white d-flex flex-column justify-content-center align-items-center">
 
 
-    
-      </div>
 
-      <div class="col-lg-6 bg-white p-5">
-
-        <h2 class="fw-bold mb-4">Register</h2>
-
-        <div class="mb-3">
-          <label class="form-label fw-semibold">First Name</label>
-          <input v-model="form.firstname" type="text" class="form-control input-style" placeholder="Enter your First Name">
-        </div>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Last Name</label>
-          <input v-model="form.lastname" type="text" class="form-control input-style" placeholder="Enter your Last Name">
         </div>
 
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Email</label>
-          <input v-model="form.email" type="email" class="form-control input-style" placeholder="Enter your email">
-        </div>
+        <div class="col-lg-6 bg-white p-5">
 
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Password</label>
-          <input v-model="form.password" type="password" class="form-control input-style" placeholder="****">
-        </div>
-        <div class="mb-3">
-          <label class="form-label fw-semibold">Password Confirmation</label>
-          <input v-model="form.password_confirmation"  type="password" class="form-control input-style" placeholder="****">
-        </div>
+          <h2 class="fw-bold mb-4">Register</h2>
 
-        <div class="mb-3">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">First Name</label>
+            <input v-model="form.firstname" type="text" class="form-control input-style"
+              placeholder="Enter your First Name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input v-model="form.lastname" type="text" class="form-control input-style"
+              placeholder="Enter your Last Name">
+          </div>
 
-          <label class="form-label fw-semibold d-block">
-            Gender
-          </label>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email</label>
+            <input v-model="form.email" type="email" class="form-control input-style" placeholder="Enter your email">
+          </div>
 
-          <div class="form-check form-check-inline">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <input v-model="form.password" type="password" class="form-control input-style" placeholder="****">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Password Confirmation</label>
+            <input v-model="form.password_confirmation" type="password" class="form-control input-style"
+              placeholder="****">
+          </div>
 
-            <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="male">
+          <div class="mb-3">
 
-            <label class="form-check-label" for="male">
-              Male
+            <label class="form-label fw-semibold d-block">
+              Gender
             </label>
+
+            <div class="form-check form-check-inline">
+
+              <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="male" value="Male">
+
+              <label class="form-check-label" for="male">
+                Male
+              </label>
+
+            </div>
+
+            <div class="form-check form-check-inline">
+
+              <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="female"
+                value="Female">
+
+              <label class="form-check-label" for="female">
+                Female
+              </label>
+
+            </div>
 
           </div>
 
-          <div class="form-check form-check-inline">
+          <div class="mb-4">
 
-            <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="female">
-
-            <label class="form-check-label" for="female">
-              Female
+            <label class="form-label fw-semibold">
+              Birth Date
             </label>
+
+            <input v-model="form.birthdate" type="date" class="form-control input-style">
+
+          </div>
+          <div class="mb-4">
+
+            <label class="form-label fw-semibold d-block">
+              Role
+            </label>
+
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="role" id="teacher" value="Teacher" v-model="form.role">
+
+              <label class="form-check-label" for="teacher">
+                Teacher
+              </label>
+            </div>
+
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="role" id="student" value="Student" v-model="form.role">
+
+              <label class="form-check-label" for="student">
+                Student
+              </label>
+            </div>
 
           </div>
 
-        </div>
-
-        <div class="mb-4">
-
-          <label class="form-label fw-semibold">
-            Birth Date
-          </label>
-
-          <input v-model="birthdate" type="date" class="form-control input-style">
+          <button class="btn text-white w-100 py-2" style="background-color: #204a74;">
+            Sign Up
+          </button>
 
         </div>
-        <div class="mb-4">
-
-          <label class="form-label fw-semibold d-block">
-            Role
-          </label>
-
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="role" id="teacher" value="Teacher">
-
-            <label class="form-check-label" for="teacher">
-              Teacher
-            </label>
-          </div>
-
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="role" id="student" value="Student">
-
-            <label class="form-check-label" for="student">
-              Student
-            </label>
-          </div>
-
-        </div>
-
-        <button class="btn text-white w-100 py-2" style="background-color: #204a74;">
-          Sign Up
-        </button>
 
       </div>
 
     </div>
-
-  </div>
-</form>
+  </form>
 
 </template>
 <script>
 import axios from "axios";
+
+import api from "../services/api";
 
 export default {
   name: "Register",
@@ -134,19 +140,24 @@ export default {
   methods: {
     async register() {
       try {
-        const response = await axios.post(
-          "http://127.0.0.1:8000/api/register",
-          this.form
-        );
+        const response = await api.post("/register", this.form);
 
         console.log(response.data);
-
         alert("Register success");
         this.$router.push("/login");
 
       } catch (error) {
-        console.log(error.response.data);
-        alert("Register failed");
+        console.log(error.response?.data);
+
+        if (error.response?.status === 422) {
+          alert(
+            Object.values(error.response.data.errors)
+              .flat()
+              .join("\n")
+          );
+        } else {
+          alert(error.response?.data?.message || "Register failed");
+        }
       }
     }
   }
@@ -164,5 +175,4 @@ export default {
   border-radius: 15px;
   overflow: hidden;
 }
-
 </style>
