@@ -1,10 +1,11 @@
 <template>
-  <form @submit.prevent="register">
+  <form @submit.prevent="register" class="form">
     <div class="register-page container d-flex justify-content-center align-items-center min-vh-100">
 
       <div class="row register-box shadow-lg">
 
         <div class="col-lg-6 left-side text-white d-flex flex-column justify-content-center align-items-center">
+          <h1>Educational <br> platform</h1>
 
 
 
@@ -115,7 +116,6 @@
 
 </template>
 <script>
-import axios from "axios";
 
 import api from "../services/api";
 
@@ -165,9 +165,6 @@ export default {
 
 </script>
 <style scoped>
-.register-page {
-  background: #204a74;
-}
 
 .register-box {
 
@@ -175,4 +172,34 @@ export default {
   border-radius: 15px;
   overflow: hidden;
 }
+.left-side{
+
+    background-color: #204a74 ;
+    background-repeat: no-repeat;
+    
+    min-height:650px;
+}
+
+.input-style{
+
+    border:none;
+    border-bottom:2px solid #cfcfcf;
+    border-radius:0;
+    box-shadow:none;
+}
+
+.input-style:focus{
+
+    border-bottom:2px solid #0dcaf0;
+    box-shadow:none;
+}
+
+.btn{
+
+    border-radius:8px;
+}
+
+a{
+
+    text-decoration:none;}
 </style>
