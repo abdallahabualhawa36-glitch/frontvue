@@ -55,25 +55,24 @@ export default {
   methods: {
     async login() {
       try {
+
         const response = await api.post("/login", this.form);
 
         console.log(response.data);
 
         localStorage.setItem("token", response.data.Token);
 
-        alert("Login success");
-        this.$router.push("/register");
+        console.log("Saved Token:", localStorage.getItem("token"));
 
+        alert("Login success");
+
+        if (response.data.User.role === "teacher") {
+          this.$router.push("/courses");
+        } else {
+          this.$router.push("/student");
+        }
       } catch (error) {
         console.log(error.response?.data);
-
-        if (error.response?.status === 422) {
-          alert(Object.values(error.response.data.errors).flat().join("\n"));
-        } else if (error.response?.status === 401) {
-          alert("Email or password is wrong");
-        } else {
-          alert("Login failed");
-        }
       }
     }
   }
