@@ -198,8 +198,4 @@ export default {
 
     border-radius:8px;
 }
-
-a{
-
-    text-decoration:none;}
 </style>

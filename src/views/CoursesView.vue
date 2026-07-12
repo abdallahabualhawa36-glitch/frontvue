@@ -33,12 +33,7 @@
             {{ isEdit ? 'Update Course' : 'Add Course' }}
           </button>
 
-          <button
-            v-if="isEdit"
-            type="button"
-            class="btn btn-secondary ms-2"
-            @click="resetForm"
-          >
+          <button v-if="isEdit" type="button" class="btn btn-secondary ms-2" @click="resetForm">
             Cancel
           </button>
         </form>
@@ -70,14 +65,14 @@
               <td>{{ course.description }}</td>
               <td>{{ course.basemark }}</td>
               <td>
-                <img
-                  v-if="course.image"
-                  :src="`http://127.0.0.1:8000/storage/${course.image}`"
-                  width="70"
-                >
+                <img v-if="course.image" :src="`http://127.0.0.1:8000/storage/${course.image}`" width="70">
                 <span v-else>No Image</span>
               </td>
               <td>
+                <button class="btn btn-info btn-sm me-2" @click="openAssign(course)">
+                  Students
+                </button>
+
                 <button class="btn btn-warning btn-sm me-2" @click="editCourse(course)">
                   Edit
                 </button>
@@ -96,10 +91,62 @@
       </div>
     </div>
   </div>
+  <div class="modal fade" id="assignModal" tabindex="-1">
+
+    <div class="modal-dialog">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <h5 class="modal-title">
+            Assign Students
+          </h5>
+
+          <button class="btn-close" data-bs-dismiss="modal">
+          </button>
+
+        </div>
+
+        <div class="modal-body">
+
+          <div v-for="student in students" :key="student.id" class="form-check mb-2">
+
+            <input class="form-check-input" type="checkbox" :value="student.id" v-model="selectedStudents">
+
+            <label class="form-check-label">
+
+              {{ student.firstname }}
+              {{ student.lastname }}
+
+            </label>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button class="btn btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
+
+          <button class="btn btn-primary" @click="assignStudents">
+            Save
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 </template>
 
 <script>
 import api from "../services/api";
+import * as bootstrap from "bootstrap";
 
 export default {
   name: "CourseManagement",
@@ -107,6 +154,11 @@ export default {
   data() {
     return {
       courses: [],
+
+      students: [],
+      selectedStudents: [],
+      selectedCourse: null,
+
       isEdit: false,
       editId: null,
 
@@ -124,42 +176,33 @@ export default {
   },
 
   methods: {
-    getCourses() {
-      api
-        .get("/course")
-        .then((response) => {
-          this.courses = response.data;
-        })
-        .catch((error) => {
-          console.log(error.response?.data);
-        });
+    async getCourses() {
+      try {
+        const response = await api.get("/course");
+
+        this.courses = response.data;
+      } catch (error) {
+        console.log(error.response?.data);
+      }
     },
 
     handleImage(event) {
       this.form.image = event.target.files[0];
     },
 
-    addCourse() {
-      let formData = new FormData();
+    async addCourse() {
+      const formData = this.createFormData();
 
-      formData.append("name", this.form.name);
-      formData.append("description", this.form.description);
-      formData.append("basemark", this.form.basemark);
+      try {
+        const response = await api.post("/course", formData);
 
-      if (this.form.image) {
-        formData.append("image", this.form.image);
+        console.log(response.data);
+
+        this.resetForm();
+        await this.getCourses();
+      } catch (error) {
+        console.log(error.response?.data);
       }
-
-      api
-        .post("/course", formData)
-        .then((response) => {
-          console.log(response.data);
-          this.resetForm();
-          this.getCourses();
-        })
-        .catch((error) => {
-          console.log(error.response?.data);
-        });
     },
 
     editCourse(course) {
@@ -172,8 +215,81 @@ export default {
       this.form.image = null;
     },
 
-    updateCourse() {
-      let formData = new FormData();
+    async updateCourse() {
+      const formData = this.createFormData();
+
+      formData.append("_method", "PUT");
+
+      try {
+        await api.post(`/course/${this.editId}`, formData);
+
+        this.resetForm();
+        await this.getCourses();
+      } catch (error) {
+        console.log(error.response?.data);
+      }
+    },
+
+    async deleteCourse(id) {
+      const confirmed = confirm("Are you sure?");
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        await api.delete('/course/${id}');
+
+        await this.getCourses();
+      } catch (error) {
+        console.log(error.response?.data);
+      }
+    },
+
+    async openAssign(course) {
+      try {
+        this.selectedCourse = course;
+        this.selectedStudents = [];
+
+        const response = await api.get("/students");
+
+        this.students = response.data;
+
+        const modalElement = document.getElementById("assignModal");
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+        modal.show();
+      } catch (error) {
+        console.log(error.response?.data);
+      }
+    },
+
+    async assignStudents() {
+      try {
+        await api.post(
+          `/course/${this.selectedCourse.id}/assign`,
+          {
+            students: this.selectedStudents,
+          }
+        );
+
+        alert("Students assigned successfully");
+
+        this.selectedStudents = [];
+
+        const modal = bootstrap.Modal.getInstance(
+          document.getElementById("assignModal")
+        );
+
+        modal?.hide();
+      } catch (error) {
+        console.log(error.response?.data);
+        alert("Failed to assign students");
+      }
+    },
+
+    createFormData() {
+      const formData = new FormData();
 
       formData.append("name", this.form.name);
       formData.append("description", this.form.description);
@@ -183,30 +299,7 @@ export default {
         formData.append("image", this.form.image);
       }
 
-      formData.append("_method", "PUT");
-
-      api
-        .post(`/course/${this.editId}`, formData)
-        .then(() => {
-          this.resetForm();
-          this.getCourses();
-        })
-        .catch((error) => {
-          console.log(error.response?.data);
-        });
-    },
-
-    deleteCourse(id) {
-      if (confirm("Are you sure?")) {
-        api
-          .delete(`/course/${id}`)
-          .then(() => {
-            this.getCourses();
-          })
-          .catch((error) => {
-            console.log(error.response?.data);
-          });
-      }
+      return formData;
     },
 
     resetForm() {
