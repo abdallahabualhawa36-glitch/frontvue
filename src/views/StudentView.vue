@@ -1,13 +1,20 @@
 <template>
   <div class="container mt-5">
-    <!-- Student information -->
     <div class="card shadow mb-4">
-      <div class="card-body text-center">
-        <h2 class="text-primary">Student Dashboard</h2>
+      <div class="card-body">
 
-        <h5 class="mt-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="text-primary mb-0">Student Dashboard</h2>
+
+          <button class="btn btn-danger" @click="logout">
+            Logout
+          </button>
+        </div>
+
+        <h5 class="text-center mt-3">
           Welcome {{ student.firstname }} {{ student.lastname }}
         </h5>
+
       </div>
     </div>
 
@@ -30,10 +37,7 @@
           </thead>
 
           <tbody>
-            <tr
-              v-for="(course, index) in courses"
-              :key="course.id"
-            >
+            <tr v-for="(course, index) in courses" :key="course.id">
               <td>{{ index + 1 }}</td>
 
               <td>{{ course.name }}</td>
@@ -99,6 +103,17 @@ export default {
         const response = await api.get("/student/courses");
 
         this.courses = response.data;
+      } catch (error) {
+        console.log(error.response?.data);
+      }
+    },
+    async logout() {
+      try {
+        await api.post("/logout");
+
+        localStorage.removeItem("token");
+
+        this.$router.push("/login");
       } catch (error) {
         console.log(error.response?.data);
       }

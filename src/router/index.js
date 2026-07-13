@@ -3,10 +3,7 @@ import Register from "../views/register.vue";
 import Login from "../views/login.vue";
 import CoursesView from '../views/CoursesView.vue'
 import StudentView from "../views/StudentView.vue";
-
-
-
-
+import IndexNavbar from "../components/IndexNavbar.vue";
 
 const routes = [
   {
@@ -30,9 +27,13 @@ const routes = [
     path: '/student',
     name: 'student',
     component: StudentView
-  }
+  },
   
-
+{
+  path:'/navbar',
+  name:'AppNavbar',
+  component:"AppNavbar"
+}
 ];
 
 const router = createRouter({
