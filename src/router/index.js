@@ -4,6 +4,7 @@ import Login from "../views/login.vue";
 import CoursesView from '../views/CoursesView.vue'
 import StudentView from "../views/StudentView.vue";
 import IndexNavbar from "../components/IndexNavbar.vue";
+import ChatView from "../views/ChatView.vue";
 
 const routes = [
   {
@@ -30,9 +31,9 @@ const routes = [
   },
   
 {
-  path:'/navbar',
-  name:'AppNavbar',
-  component:"AppNavbar"
+  path: "/chat",
+  name: "chat",
+  component:ChatView,
 }
 ];
 
