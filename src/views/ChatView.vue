@@ -1,8 +1,6 @@
-Abdallah Hawa, [14.07.2026 17:02]
 <template>
   <div class="container mt-5">
     <div class="row">
-      <!-- Users -->
       <div class="col-md-4">
         <div class="card shadow">
           <div class="card-header bg-primary text-white">
@@ -10,16 +8,10 @@ Abdallah Hawa, [14.07.2026 17:02]
           </div>
 
           <div class="list-group list-group-flush">
-            <button
-              v-for="user in users"
-              :key="user.id"
-              type="button"
-              class="list-group-item list-group-item-action"
+            <button v-for="user in users" :key="user.id" type="button" class="list-group-item list-group-item-action"
               :class="{
                 active: selectedUser?.id === user.id,
-              }"
-              @click="selectUser(user)"
-            >
+              }" @click="selectUser(user)">
               {{ user.firstname }}
               {{ user.lastname }}
 
@@ -28,17 +20,12 @@ Abdallah Hawa, [14.07.2026 17:02]
               </span>
             </button>
 
-            <div
-              v-if="users.length === 0"
-              class="p-3 text-muted"
-            >
+            <div v-if="users.length === 0" class="p-3 text-muted">
               No users found
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Conversation -->
       <div class="col-md-8">
         <div class="card shadow">
           <div class="card-header bg-dark text-white">
@@ -53,36 +40,19 @@ Abdallah Hawa, [14.07.2026 17:02]
             </span>
           </div>
 
-          <div
-            ref="messagesBox"
-            class="card-body overflow-auto"
-            style="height: 450px"
-          >
-            <div
-              v-if="!selectedUser"
-              class="text-center text-muted mt-5"
-            >
+          <div ref="messagesBox" class="card-body overflow-auto" style="height: 450px">
+            <div v-if="!selectedUser" class="text-center text-muted mt-5">
               Select a user to start chatting
             </div>
 
-            <div
-              v-for="message in messages"
-              :key="message.id"
-              class="d-flex mb-3"
-              :class="{
-                'justify-content-end':
-                  message.sender_id === currentUser.id,
-              }"
-            >
-              <div
-                class="p-2 rounded"
-                :class="
-                  message.sender_id === currentUser.id
-                    ? 'bg-primary text-white'
-                    : 'bg-light border'
-                "
-                style="max-width: 70%"
-              >
+            <div v-for="message in messages" :key="message.id" class="d-flex mb-3" :class="{
+              'justify-content-end':
+                message.sender_id === currentUser.id,
+            }">
+              <div class="p-2 rounded" :class="message.sender_id === currentUser.id
+                ? 'bg-primary text-white'
+                : 'bg-light border'
+                " style="max-width: 70%">
                 <div>
                   {{ message.message }}
                 </div>
@@ -95,35 +65,19 @@ Abdallah Hawa, [14.07.2026 17:02]
           </div>
 
           <div class="card-footer">
-            <form
-              class="d-flex gap-2"
-              @submit.prevent="sendMessage"
-            >
-              <input
-                v-model="newMessage"
-                type="text"
-                class="form-control"
-                placeholder="Write a message..."
-                :disabled="!selectedUser || sending"
-              />
+            <form class="d-flex gap-2" @submit.prevent="sendMessage">
+              <input v-model="newMessage" type="text" class="form-control" placeholder="Write a message..."
+                :disabled="!selectedUser || sending" />
 
-              <button
-                type="submit"
-                class="btn btn-success"
-                :disabled="
-                  !selectedUser ||
-                  !newMessage.trim() ||
-                  sending
-                "
-              >
+              <button type="submit" class="btn btn-success" :disabled="!selectedUser ||
+                !newMessage.trim() ||
+                sending
+                ">
                 {{ sending ? "Sending..." : "Send" }}
               </button>
             </form>
 
-            <div
-              v-if="errorMessage"
-              class="text-danger mt-2"
-            >
+            <div v-if="errorMessage" class="text-danger mt-2">
               {{ errorMessage }}
             </div>
           </div>
@@ -144,6 +98,7 @@ export default {
     return {
       currentUser: {
         id: null,
+
       },
 
       users: [],
@@ -152,17 +107,20 @@ export default {
       newMessage: "",
       sending: false,
       errorMessage: "",
+      courseId: null,
     };
   },
 
   async mounted() {
+    this.courseId = this.$route.params.courseId;
+
     await this.getCurrentUser();
     await this.getUsers();
 
     this.listenForMessages();
   },
 
-beforeUnmount() {
+  beforeUnmount() {
     if (this.currentUser.id) {
       echo.leave(`chat.${this.currentUser.id}`);
     }
@@ -181,21 +139,34 @@ beforeUnmount() {
 
     async getUsers() {
       try {
-        const response = await api.get("/chat/users");
+        const response = await api.get(
+          `/courses/${this.courseId}/chat/users`
+        );
 
         this.users = response.data;
+
+        if (
+          this.currentUser.role === "student" &&
+          this.users.length === 1
+        ) {
+          await this.selectUser(this.users[0]);
+        }
       } catch (error) {
         console.log(error.response?.data);
+
+        this.errorMessage =
+          error.response?.data?.message ||
+          "Failed to load chat users";
       }
     },
-
     async selectUser(user) {
       this.selectedUser = user;
       this.messages = [];
       this.errorMessage = "";
 
       try {
-        const response = await api.get(`/chat/messages/${user.id}`
+        const response = await api.get(
+          `/courses/${this.courseId}/chat/messages/${user.id}`
         );
 
         this.messages = response.data;
@@ -205,6 +176,7 @@ beforeUnmount() {
         console.log(error.response?.data);
 
         this.errorMessage =
+          error.response?.data?.message ||
           "Failed to load conversation";
       }
     },
@@ -222,10 +194,15 @@ beforeUnmount() {
 
       try {
         const response = await api.post(
-          "/chat/messages",
+          `/courses/${this.courseId}/chat/messages`,
           {
             receiver_id: this.selectedUser.id,
             message: this.newMessage.trim(),
+          },
+          {
+            headers: {
+              "X-Socket-ID": echo.socketId(),
+            },
           }
         );
 
@@ -253,8 +230,8 @@ beforeUnmount() {
 
           if (
             this.selectedUser &&
-            receivedMessage.sender_id ===
-              this.selectedUser.id
+            Number(receivedMessage.sender_id) === Number(this.selectedUser.id) &&
+            Number(receivedMessage.course_id) === Number(this.courseId)
           ) {
             this.messages.push(receivedMessage);
 

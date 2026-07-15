@@ -1,5 +1,4 @@
 <template>
-  <IndexNavbar />
   <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h3 class="mb-0">Course Management</h3>
@@ -51,7 +50,6 @@
       </div>
     </div>
 
-    <!-- Courses Table -->
     <div class="card">
       <div class="card-header bg-dark text-white">
         All Courses
@@ -67,6 +65,7 @@
               <th>Base Mark</th>
               <th>Image</th>
               <th>Actions</th>
+              <th>Chat</th>
             </tr>
           </thead>
 
@@ -102,10 +101,15 @@
                   Delete
                 </button>
               </td>
+              <td>
+                <router-link :to="`/chat/${course.id}`" class="btn btn-success btn-sm">
+                  Chat
+                </router-link>
+              </td>
             </tr>
 
             <tr v-if="courses.length === 0">
-              <td colspan="6">
+              <td colspan="7">
                 No courses found
               </td>
             </tr>
@@ -115,7 +119,6 @@
     </div>
   </div>
 
-  <!-- Students Modal -->
   <div id="assignModal" class="modal fade" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
@@ -134,7 +137,6 @@
         <div class="modal-body">
           <div v-for="student in students" :key="student.id" class="border rounded p-3 mb-3">
             <div class="row align-items-center">
-              <!-- Student Checkbox and Name -->
               <div class="col-md-5">
                 <div class="form-check">
                   <input :id="`student-${student.id}`" v-model="selectedStudents" class="form-check-input"
@@ -147,13 +149,11 @@
                 </div>
               </div>
 
-              <!-- Mark Input -->
               <div class="col-md-4 mt-2 mt-md-0">
                 <input v-model="student.mark" type="number" min="0" max="100" class="form-control"
                   placeholder="Enter mark" />
               </div>
 
-              <!-- Save Mark Button -->
               <div class="col-md-3 mt-2 mt-md-0">
                 <button type="button" class="btn btn-success w-100"
                   :disabled="student.mark === '' || student.mark == null" @click="giveMark(student)">

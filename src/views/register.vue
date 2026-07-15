@@ -7,8 +7,6 @@
         <div class="col-lg-6 left-side text-white d-flex flex-column justify-content-center align-items-center">
           <h1>Educational <br> platform</h1>
 
-
-
         </div>
 
         <div class="col-lg-6 bg-white p-5">

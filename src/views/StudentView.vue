@@ -32,14 +32,12 @@
               <th>Description</th>
               <th>Base Mark</th>
               <th>My Mark</th>
+              <th>Chat</th>
             </tr>
           </thead>
 
           <tbody>
-            <tr
-              v-for="(course, index) in courses"
-              :key="course.id"
-            >
+            <tr v-for="(course, index) in courses" :key="course.id">
               <td>{{ index + 1 }}</td>
 
               <td>{{ course.name }}</td>
@@ -53,10 +51,15 @@
                   {{ course.pivot?.mark ?? "Not marked" }}
                 </span>
               </td>
+              <td>
+                <router-link :to="`/chat/${course.id}`" class="btn btn-primary btn-sm">
+                  Chat With Teacher
+                </router-link>
+              </td>
             </tr>
 
             <tr v-if="courses.length === 0">
-              <td colspan="5">
+              <td colspan="6">
                 No courses found
               </td>
             </tr>
@@ -72,17 +75,11 @@
       </div>
 
       <div class="card-body">
-        <div
-          v-if="successMessage"
-          class="alert alert-success"
-        >
+        <div v-if="successMessage" class="alert alert-success">
           {{ successMessage }}
         </div>
 
-        <div
-          v-if="errorMessage"
-          class="alert alert-danger"
-        >
+        <div v-if="errorMessage" class="alert alert-danger">
           {{ errorMessage }}
         </div>
 
@@ -91,35 +88,19 @@
         </div>
 
         <div class="row">
-          <div
-            v-for="hobby in hobbies"
-            :key="hobby.id"
-            class="col-md-3 col-sm-6 mb-3"
-          >
+          <div v-for="hobby in hobbies" :key="hobby.id" class="col-md-3 col-sm-6 mb-3">
             <div class="form-check border rounded p-3">
-              <input
-                :id="'hobby-' + hobby.id"
-                v-model="selectedHobbies"
-                :value="hobby.id"
-                class="form-check-input"
-                type="checkbox"
-              />
+              <input :id="'hobby-' + hobby.id" v-model="selectedHobbies" :value="hobby.id" class="form-check-input"
+                type="checkbox" />
 
-              <label
-                :for="'hobby-' + hobby.id"
-                class="form-check-label ms-2"
-              >
+              <label :for="'hobby-' + hobby.id" class="form-check-label ms-2">
                 {{ hobby.name }}
               </label>
             </div>
           </div>
         </div>
 
-        <button
-          class="btn btn-success mt-3"
-          :disabled="savingHobbies"
-          @click="saveHobbies"
-        >
+        <button class="btn btn-success mt-3" :disabled="savingHobbies" @click="saveHobbies">
           {{ savingHobbies ? "Saving..." : "Save Hobbies" }}
         </button>
       </div>
