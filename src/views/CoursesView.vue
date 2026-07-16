@@ -1,129 +1,208 @@
 <template>
-  <div class="container mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h3 class="mb-0">Course Management</h3>
+  <div class="min-h-screen bg-stone-100 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h6 class="font-sans uppercase tracking-[0.25em] text-xs font-medium text-stone-700">Teacher Dashboard</h6>
+      <!-- Page Header -->
+      <div class="mb-6 flex items-center justify-between">
+        <h3 class="text-3xl font-bold text-gray-800 font-serif  ">
+          Course Management
 
-      <button class="btn btn-danger" @click="logout">
-        Logout
-      </button>
-    </div>
+        </h3>
 
-    <div class="card mb-4">
-      <div class="card-header bg-primary text-white">
-        {{ isEdit ? "Update Course" : "Add Course" }}
+        <button type="button"
+          class="bg-orange-700 text-white flex items-center gap-2  rounded-xl px-5 py-2.5 text-sm font-medium tracking-[0.1em]"
+          @click="logout">
+          <span class="inline-flex items-center justify-center w-6 h-6 text-2xl">
+            ←
+          </span>
+          <span>Logout</span>
+        </button>
+      </div>
+      <hr>
+
+      <!-- Add / Update Course Card -->
+      <div class="mb-8 overflow-hidden rounded-xl bg-white shadow-md mt-8 ">
+        <div class="px-6 py-4 text-2xl font-serif text-dark text-stone-700 font-bold">
+          {{ isEdit ? "Update Course" : "Add Course" }}
+        </div>
+        <hr>
+
+        <div class="p-6">
+          <form class="space-y-5" @submit.prevent="isEdit ? updateCourse() : addCourse()">
+            <div>
+              <label class="mb-2 block font-medium text-stone-700 uppercase">
+                Course Name
+              </label>
+
+              <input v-model="form.name" type="text" required
+                class="bg-stone-100 w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-green-800 focus:ring-2 focus:ring-green-800" placeholder="e.g. Introduction to Algebra"/>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label class="uppercase mb-2 block font-medium text-stone-700">
+                Description
+              </label>
+
+              <textarea v-model="form.description" rows="4" required
+                class="bg-stone-100 w-full resize-none rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="What this course covers"></textarea>
+            </div>
+
+            <!-- Base Mark -->
+            <div>
+              <label class="uppercase mb-2 block font-medium text-stone-700">
+                Base Mark
+              </label>
+
+              <input v-model="form.basemark" type="number" min="0" max="100" required
+                class=" bg-stone-100 w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200" placeholder="e.g. 50" />
+            </div>
+
+            <!-- Image -->
+            <div>
+              <label class="uppercase mb-2 block font-medium text-stone-700">
+                Course Image
+              </label>
+
+              <input type="file" accept="image/*"
+                class="bg-stone-100 block w-full cursor-pointer rounded-lg border border-gray-300 bg-white text-sm text-gray-700 file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-2.5 file:font-medium file:text-gray-700 hover:file:bg-gray-200"
+                @change="handleImage" />
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="flex flex-wrap gap-3">
+              <button type="submit"
+                class="rounded-lg bg-green-900 px-5 py-2.5 font-medium text-stone-100 transition hover:bg-green-700 font-serif uppercase tracking-[0.1em]">
+                {{ isEdit ? "Update Course" : "Add Course" }}
+              </button>
+
+              <button v-if="isEdit" type="button"
+                class="rounded-lg bg-gray-500 px-5 py-2.5 font-medium text-white transition hover:bg-gray-600"
+                @click="resetForm">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
 
-      <div class="card-body">
-        <form @submit.prevent="isEdit ? updateCourse() : addCourse()">
-          <div class="mb-3">
-            <label class="form-label">Course Name</label>
+      <!-- Courses Card -->
+      <div class="overflow-hidden rounded-xl bg-white shadow-md">
+        <div class=" px-6 py-4 text-lg font-semibold text-dark">
+          All Courses
+        </div>
 
-            <input v-model="form.name" type="text" class="form-control" required />
-          </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  #
+                </th>
 
-          <div class="mb-3">
-            <label class="form-label">Description</label>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  Name
+                </th>
 
-            <textarea v-model="form.description" class="form-control" required></textarea>
-          </div>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  Description
+                </th>
 
-          <div class="mb-3">
-            <label class="form-label">Base Mark</label>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  Base Mark
+                </th>
 
-            <input v-model="form.basemark" type="number" min="0" max="100" class="form-control" required />
-          </div>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  Image
+                </th>
 
-          <div class="mb-3">
-            <label class="form-label">Image</label>
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
+                  Actions
+                </th>
 
-            <input @change="handleImage" type="file" class="form-control" />
-          </div>
-
-          <button type="submit" class="btn btn-success">
-            {{ isEdit ? "Update Course" : "Add Course" }}
-          </button>
-
-          <button v-if="isEdit" type="button" class="btn btn-secondary ms-2" @click="resetForm">
-            Cancel
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header bg-dark text-white">
-        All Courses
-      </div>
-
-      <div class="card-body">
-        <table class="table table-bordered text-center align-middle">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Name</th>
-              <th>Description</th>
-              <th>Base Mark</th>
-              <th>Image</th>
-              <th>Actions</th>
-              <th>Chat</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr v-for="(course, index) in courses" :key="course.id">
-              <td>{{ index + 1 }}</td>
-
-              <td>{{ course.name }}</td>
-
-              <td>{{ course.description }}</td>
-
-              <td>{{ course.basemark }}</td>
-
-              <td>
-                <img v-if="course.image" :src="`http://127.0.0.1:8000/storage/${course.image}`" width="70"
-                  alt="Course image" />
-
-                <span v-else>
-                  No Image
-                </span>
-              </td>
-
-              <td>
-                <button type="button" class="btn btn-info btn-sm me-2" @click="openAssign(course)">
-                  Students
-                </button>
-
-                <button type="button" class="btn btn-warning btn-sm me-2" @click="editCourse(course)">
-                  Edit
-                </button>
-
-                <button type="button" class="btn btn-danger btn-sm" @click="deleteCourse(course.id)">
-                  Delete
-                </button>
-              </td>
-              <td>
-                <router-link :to="`/chat/${course.id}`" class="btn btn-success btn-sm">
+                <th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">
                   Chat
-                </router-link>
-              </td>
-            </tr>
+                </th>
+              </tr>
+            </thead>
 
-            <tr v-if="courses.length === 0">
-              <td colspan="7">
-                No courses found
-              </td>
-            </tr>
-          </tbody>
-        </table>
+            <tbody class="divide-y divide-gray-200 bg-white">
+              <tr v-for="(course, index) in courses" :key="course.id" class="transition hover:bg-gray-50">
+                <td class="whitespace-nowrap px-4 py-4 text-center text-gray-700">
+                  {{ index + 1 }}
+                </td>
+
+                <td class="whitespace-nowrap px-4 py-4 text-center font-medium text-gray-800">
+                  {{ course.name }}
+                </td>
+
+                <td class="min-w-64 px-4 py-4 text-center text-gray-600">
+                  {{ course.description }}
+                </td>
+
+                <td class="whitespace-nowrap px-4 py-4 text-center text-gray-700">
+                  {{ course.basemark }}
+                </td>
+
+                <td class="whitespace-nowrap px-4 py-4 text-center">
+                  <img v-if="course.image" :src="`http://127.0.0.1:8000/storage/${course.image}`"
+                    class="mx-auto h-16 w-20 rounded-lg object-cover shadow-sm" alt="Course image" />
+
+                  <span v-else class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-500">
+                    No Image
+                  </span>
+                </td>
+
+                <td class="px-4 py-4 text-center">
+                  <div class="flex flex-wrap justify-center gap-2">
+                    <button type="button"
+                      class="rounded-lg bg-blue-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-blue-600"
+                      @click="openAssign(course)">
+                      Students
+                    </button>
+
+                    <button type="button"
+                      class="rounded-lg bg-yellow-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-yellow-600"
+                      @click="editCourse(course)">
+                      Edit
+                    </button>
+
+                    <button type="button"
+                      class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-red-700"
+                      @click="deleteCourse(course.id)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+
+                <td class="whitespace-nowrap px-4 py-4 text-center">
+                  <router-link :to="`/chat/${course.id}`"
+                    class="inline-block rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700">
+                    Chat
+                  </router-link>
+                </td>
+              </tr>
+
+              <tr v-if="courses.length === 0">
+                <td colspan="7" class="px-6 py-10 text-center text-gray-500">
+                  No courses found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="assignModal" class="modal fade" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">
+    <!-- Assign Students Modal -->
+    <div v-if="showAssignModal"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 px-4 py-8"
+      @click.self="closeAssignModal">
+      <div class="w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl">
+
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+          <h5 class="text-xl font-semibold text-gray-800">
             Students
 
             <span v-if="selectedCourse">
@@ -131,49 +210,64 @@
             </span>
           </h5>
 
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          <button type="button"
+            class="flex h-9 w-9 items-center justify-center rounded-full text-2xl text-gray-500 transition hover:bg-gray-100 hover:text-gray-800"
+            @click="closeAssignModal">
+            &times;
+          </button>
         </div>
 
-        <div class="modal-body">
-          <div v-for="student in students" :key="student.id" class="border rounded p-3 mb-3">
-            <div class="row align-items-center">
-              <div class="col-md-5">
-                <div class="form-check">
-                  <input :id="`student-${student.id}`" v-model="selectedStudents" class="form-check-input"
-                    type="checkbox" :value="student.id" />
+        <!-- Modal Body -->
+        <div class="max-h-[65vh] overflow-y-auto p-6">
+          <div v-for="student in students" :key="student.id"
+            class="mb-3 rounded-xl border border-gray-200 p-4 transition hover:border-blue-300 hover:bg-blue-50/30">
+            <div class="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
+              <!-- Student Checkbox -->
+              <div class="md:col-span-5">
+                <label :for="`student-${student.id}`" class="flex cursor-pointer items-center gap-3">
+                  <input :id="`student-${student.id}`" v-model="selectedStudents" type="checkbox" :value="student.id"
+                    class="h-5 w-5 cursor-pointer rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
 
-                  <label class="form-check-label" :for="`student-${student.id}`">
+                  <span class="font-medium text-gray-800">
                     {{ student.firstname }}
                     {{ student.lastname }}
-                  </label>
-                </div>
+                  </span>
+                </label>
               </div>
 
-              <div class="col-md-4 mt-2 mt-md-0">
-                <input v-model="student.mark" type="number" min="0" max="100" class="form-control"
-                  placeholder="Enter mark" />
+              <!-- Student Mark -->
+              <div class="md:col-span-4">
+                <input v-model="student.mark" type="number" min="0" max="100" placeholder="Enter mark"
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
               </div>
 
-              <div class="col-md-3 mt-2 mt-md-0">
-                <button type="button" class="btn btn-success w-100"
-                  :disabled="student.mark === '' || student.mark == null" @click="giveMark(student)">
+              <!-- Save Mark -->
+              <div class="md:col-span-3">
+                <button type="button" :disabled="student.mark === '' || student.mark == null"
+                  class="w-full rounded-lg bg-green-600 px-4 py-2.5 font-medium text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+                  @click="giveMark(student)">
                   Save Mark
                 </button>
               </div>
             </div>
           </div>
 
-          <div v-if="students.length === 0" class="alert alert-info text-center">
+          <div v-if="students.length === 0"
+            class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-4 text-center text-blue-700">
             No students found
           </div>
         </div>
 
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        <!-- Modal Footer -->
+        <div class="flex flex-wrap justify-end gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4">
+          <button type="button"
+            class="rounded-lg bg-gray-500 px-5 py-2.5 font-medium text-white transition hover:bg-gray-600"
+            @click="closeAssignModal">
             Close
           </button>
 
-          <button type="button" class="btn btn-primary" :disabled="selectedStudents.length === 0"
+          <button type="button" :disabled="selectedStudents.length === 0"
+            class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
             @click="assignStudents">
             Assign Selected Students
           </button>
@@ -185,7 +279,6 @@
 
 <script>
 import api from "../services/api";
-import * as bootstrap from "bootstrap";
 
 export default {
   name: "CourseManagement",
@@ -200,6 +293,7 @@ export default {
 
       isEdit: false,
       editId: null,
+      showAssignModal: false,
 
       form: {
         name: "",
@@ -297,22 +391,20 @@ export default {
 
         const response = await api.get("/students");
 
-        this.students = response.data.map((student) => {
-          return {
-            ...student,
-            mark: student.mark ?? "",
-          };
-        });
+        this.students = response.data.map((student) => ({
+          ...student,
+          mark: student.mark ?? "",
+        }));
 
-        const modalElement = document.getElementById("assignModal");
+        this.showAssignModal = true;
 
-        const modal =
-          bootstrap.Modal.getOrCreateInstance(modalElement);
-
-        modal.show();
       } catch (error) {
         console.log(error.response?.data);
       }
+    },
+    closeAssignModal() {
+      this.showAssignModal = false;
+      this.selectedCourse = null;
     },
 
     async assignStudents() {
@@ -430,3 +522,8 @@ export default {
   },
 };
 </script>
+<style scoped>
+body {
+  background-color: red;
+}
+</style>

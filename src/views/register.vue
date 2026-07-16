@@ -1,120 +1,257 @@
+```vue
 <template>
-  <form @submit.prevent="register" class="form">
-    <div class="register-page container d-flex justify-content-center align-items-center min-vh-100">
+  <form
+    class="min-h-screen bg-stone-100 px-4 py-10"
+    @submit.prevent="register"
+  >
+    <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
+      <div
+        class="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl lg:grid-cols-2"
+      >
+        <!-- Left Side -->
+        <div
+          class="hidden min-h-[650px] flex-col items-center justify-center bg-[#204a74] px-10 text-center text-white lg:flex"
+        >
+          <h1 class="text-5xl font-bold leading-tight tracking-tight">
+            Educational
+            <br />
+            Platform
+          </h1>
 
-      <div class="row register-box shadow-lg">
-
-        <div class="col-lg-6 left-side text-white d-flex flex-column justify-content-center align-items-center">
-          <h1>Educational <br> platform</h1>
-
+          <p class="mt-6 max-w-sm text-lg leading-8 text-blue-100">
+            Create your account and start your learning journey.
+          </p>
         </div>
 
-        <div class="col-lg-6 bg-white p-5">
+        <!-- Right Side -->
+        <div class="bg-white p-6 sm:p-10 lg:p-12">
+          <h2 class="mb-8 text-3xl font-bold text-stone-900">
+            Register
+          </h2>
 
-          <h2 class="fw-bold mb-4">Register</h2>
-
-          <div class="mb-3">
-            <label class="form-label fw-semibold">First Name</label>
-            <input v-model="form.firstname" type="text" class="form-control input-style"
-              placeholder="Enter your First Name">
-          </div>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Last Name</label>
-            <input v-model="form.lastname" type="text" class="form-control input-style"
-              placeholder="Enter your Last Name">
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Email</label>
-            <input v-model="form.email" type="email" class="form-control input-style" placeholder="Enter your email">
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Password</label>
-            <input v-model="form.password" type="password" class="form-control input-style" placeholder="****">
-          </div>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Password Confirmation</label>
-            <input v-model="form.password_confirmation" type="password" class="form-control input-style"
-              placeholder="****">
-          </div>
-
-          <div class="mb-3">
-
-            <label class="form-label fw-semibold d-block">
-              Gender
+          <!-- First Name -->
+          <div class="mb-5">
+            <label
+              for="firstname"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
+              First Name
             </label>
 
-            <div class="form-check form-check-inline">
-
-              <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="male" value="Male">
-
-              <label class="form-check-label" for="male">
-                Male
-              </label>
-
-            </div>
-
-            <div class="form-check form-check-inline">
-
-              <input v-model="form.gender" class="form-check-input" type="radio" name="gender" id="female"
-                value="Female">
-
-              <label class="form-check-label" for="female">
-                Female
-              </label>
-
-            </div>
-
+            <input
+              id="firstname"
+              v-model="form.firstname"
+              type="text"
+              placeholder="Enter your First Name"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+            />
           </div>
 
-          <div class="mb-4">
+          <!-- Last Name -->
+          <div class="mb-5">
+            <label
+              for="lastname"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
+              Last Name
+            </label>
 
-            <label class="form-label fw-semibold">
+            <input
+              id="lastname"
+              v-model="form.lastname"
+              type="text"
+              placeholder="Enter your Last Name"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="mb-5">
+            <label
+              for="email"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
+              Email
+            </label>
+
+            <input
+              id="email"
+              v-model="form.email"
+              type="email"
+              placeholder="Enter your email"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="mb-5">
+            <label
+              for="password"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
+              Password
+            </label>
+
+            <input
+              id="password"
+              v-model="form.password"
+              type="password"
+              placeholder="****"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+            />
+          </div>
+
+          <!-- Password Confirmation -->
+          <div class="mb-6">
+            <label
+              for="password_confirmation"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
+              Password Confirmation
+            </label>
+
+            <input
+              id="password_confirmation"
+              v-model="form.password_confirmation"
+              type="password"
+              placeholder="****"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+            />
+          </div>
+
+          <!-- Gender -->
+          <div class="mb-6">
+            <span class="mb-3 block text-sm font-semibold text-stone-700">
+              Gender
+            </span>
+
+            <div class="flex flex-wrap gap-6">
+              <label
+                for="male"
+                class="flex cursor-pointer items-center gap-2 text-stone-700"
+              >
+                <input
+                  id="male"
+                  v-model="form.gender"
+                  type="radio"
+                  name="gender"
+                  value="Male"
+                  required
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                />
+
+                <span>Male</span>
+              </label>
+
+              <label
+                for="female"
+                class="flex cursor-pointer items-center gap-2 text-stone-700"
+              >
+                <input
+                  id="female"
+                  v-model="form.gender"
+                  type="radio"
+                  name="gender"
+                  value="Female"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                />
+
+                <span>Female</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Birth Date -->
+          <div class="mb-6">
+            <label
+              for="birthdate"
+              class="mb-2 block text-sm font-semibold text-stone-700"
+            >
               Birth Date
             </label>
 
-            <input v-model="form.birthdate" type="date" class="form-control input-style">
-
+            <input
+              id="birthdate"
+              v-model="form.birthdate"
+              type="date"
+              required
+              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-700 outline-none transition focus:border-cyan-500 focus:ring-0"
+            />
           </div>
-          <div class="mb-4">
 
-            <label class="form-label fw-semibold d-block">
+          <!-- Role -->
+          <div class="mb-8">
+            <span class="mb-3 block text-sm font-semibold text-stone-700">
               Role
-            </label>
+            </span>
 
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="radio" name="role" id="teacher" value="Teacher" v-model="form.role">
+            <div class="flex flex-wrap gap-6">
+              <label
+                for="teacher"
+                class="flex cursor-pointer items-center gap-2 text-stone-700"
+              >
+                <input
+                  id="teacher"
+                  v-model="form.role"
+                  type="radio"
+                  name="role"
+                  value="Teacher"
+                  required
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                />
 
-              <label class="form-check-label" for="teacher">
-                Teacher
+                <span>Teacher</span>
+              </label>
+
+              <label
+                for="student"
+                class="flex cursor-pointer items-center gap-2 text-stone-700"
+              >
+                <input
+                  id="student"
+                  v-model="form.role"
+                  type="radio"
+                  name="role"
+                  value="Student"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                />
+
+                <span>Student</span>
               </label>
             </div>
-
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="radio" name="role" id="student" value="Student" v-model="form.role">
-
-              <label class="form-check-label" for="student">
-                Student
-              </label>
-            </div>
-
           </div>
 
-          <button class="btn text-white w-100 py-2" style="background-color: #204a74;">
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-[#204a74] px-5 py-3 font-semibold text-white transition duration-200 hover:bg-[#183957] focus:outline-none focus:ring-4 focus:ring-[#204a74]/20"
+          >
             Sign Up
           </button>
 
+          <!-- Login Link -->
+          <p class="mt-6 text-center text-sm text-stone-600">
+            Already have an account?
+
+            <router-link
+              to="/login"
+              class="font-semibold text-[#204a74] hover:underline"
+            >
+              Sign In
+            </router-link>
+          </p>
         </div>
-
       </div>
-
     </div>
   </form>
-
 </template>
-<script>
 
+<script>
 import api from "../services/api";
 
 export default {
@@ -130,8 +267,8 @@ export default {
         password_confirmation: "",
         gender: "",
         birthdate: "",
-        role: ""
-      }
+        role: "",
+      },
     };
   },
 
@@ -141,9 +278,10 @@ export default {
         const response = await api.post("/register", this.form);
 
         console.log(response.data);
-        alert("Register success");
-        this.$router.push("/login");
 
+        alert("Register success");
+
+        this.$router.push("/login");
       } catch (error) {
         console.log(error.response?.data);
 
@@ -154,46 +292,13 @@ export default {
               .join("\n")
           );
         } else {
-          alert(error.response?.data?.message || "Register failed");
+          alert(
+            error.response?.data?.message || "Register failed"
+          );
         }
       }
-    }
-  }
+    },
+  },
 };
-
 </script>
-<style scoped>
-
-.register-box {
-
-  width: 950px;
-  border-radius: 15px;
-  overflow: hidden;
-}
-.left-side{
-
-    background-color: #204a74 ;
-    background-repeat: no-repeat;
-    
-    min-height:650px;
-}
-
-.input-style{
-
-    border:none;
-    border-bottom:2px solid #cfcfcf;
-    border-radius:0;
-    box-shadow:none;
-}
-
-.input-style:focus{
-
-    border-bottom:2px solid #0dcaf0;
-    box-shadow:none;
-}
-
-.btn{
-
-    border-radius:8px;
-}
-</style>
+```
