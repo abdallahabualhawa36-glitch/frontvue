@@ -1,132 +1,214 @@
-```vue
 <template>
   <form
-    class="min-h-screen bg-stone-100 px-4 py-10"
+    class="min-h-screen bg-[#F6F4EF] px-4 py-10"
     @submit.prevent="register"
   >
     <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
       <div
-        class="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl lg:grid-cols-2"
+        class="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl lg:grid-cols-2"
       >
         <!-- Left Side -->
         <div
-          class="hidden min-h-[650px] flex-col items-center justify-center bg-[#204a74] px-10 text-center text-white lg:flex"
+          class="relative hidden min-h-[760px] flex-col justify-between overflow-hidden bg-[#2A4034] p-12 text-white lg:flex"
         >
-          <h1 class="text-5xl font-bold leading-tight tracking-tight">
-            Educational
-            <br />
-            Platform
-          </h1>
+          <!-- Decorative Circles -->
+          <div
+            class="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10"
+          ></div>
 
-          <p class="mt-6 max-w-sm text-lg leading-8 text-blue-100">
-            Create your account and start your learning journey.
+          <div
+            class="absolute -bottom-32 -left-24 h-80 w-80 rounded-full border border-white/10"
+          ></div>
+
+          <div class="relative z-10">
+            <p
+              class="font-mono text-xs font-medium uppercase tracking-[0.25em] text-stone-300"
+            >
+              Educational Platform
+            </p>
+          </div>
+
+          <div class="relative z-10">
+            <h1 class="font-serif text-5xl font-semibold leading-tight">
+              Start Your
+              <br />
+              Journey.
+            </h1>
+
+            <p class="mt-6 max-w-sm leading-7 text-stone-300">
+              Create your account, join courses and connect with teachers and
+              students.
+            </p>
+          </div>
+
+          <p
+            class="relative z-10 font-mono text-xs uppercase tracking-[0.18em] text-stone-400"
+          >
+            Learn · Manage · Connect
           </p>
         </div>
 
         <!-- Right Side -->
         <div class="bg-white p-6 sm:p-10 lg:p-12">
-          <h2 class="mb-8 text-3xl font-bold text-stone-900">
+          <p
+            class="mb-3 font-mono text-xs font-medium uppercase tracking-[0.25em] text-[#3F5D4E]"
+          >
+            Create Account
+          </p>
+
+          <h2 class="font-serif text-4xl font-semibold text-[#1F2421]">
             Register
           </h2>
 
-          <!-- First Name -->
-          <div class="mb-5">
-            <label
-              for="firstname"
-              class="mb-2 block text-sm font-semibold text-stone-700"
-            >
-              First Name
-            </label>
+          <p class="mb-8 mt-3 text-sm text-stone-500">
+            Enter your information to create a new account.
+          </p>
 
-            <input
-              id="firstname"
-              v-model="form.firstname"
-              type="text"
-              placeholder="Enter your First Name"
-              required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
-            />
+          <!-- Success Message -->
+          <div
+            v-if="successMessage"
+            class="mb-6 rounded-lg border border-green-300 bg-green-50 px-4 py-3 text-sm font-medium text-green-800"
+          >
+            {{ successMessage }}
           </div>
 
-          <!-- Last Name -->
-          <div class="mb-5">
-            <label
-              for="lastname"
-              class="mb-2 block text-sm font-semibold text-stone-700"
-            >
-              Last Name
-            </label>
+          <!-- Error Message -->
+          <div
+            v-if="errorMessage"
+            class="mb-6 rounded-lg border border-[#C76A4D]/40 bg-[#FDF2EF] px-4 py-3 text-sm font-medium text-[#9E4C34]"
+          >
+            {{ errorMessage }}
+          </div>
 
-            <input
-              id="lastname"
-              v-model="form.lastname"
-              type="text"
-              placeholder="Enter your Last Name"
-              required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
-            />
+          <!-- Names -->
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                for="firstname"
+                class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
+              >
+                First Name
+              </label>
+
+              <input
+                id="firstname"
+                v-model="form.firstname"
+                type="text"
+                required
+                placeholder="First name"
+                class="input-style"
+                @input="clearMessages"
+              />
+            </div>
+
+            <div>
+              <label
+                for="lastname"
+                class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
+              >
+                Last Name
+              </label>
+
+              <input
+                id="lastname"
+                v-model="form.lastname"
+                type="text"
+                required
+                placeholder="Last name"
+                class="input-style"
+                @input="clearMessages"
+              />
+            </div>
           </div>
 
           <!-- Email -->
-          <div class="mb-5">
+          <div class="mt-5">
             <label
               for="email"
-              class="mb-2 block text-sm font-semibold text-stone-700"
+              class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
             >
-              Email
+              Email Address
             </label>
 
             <input
               id="email"
               v-model="form.email"
               type="email"
-              placeholder="Enter your email"
               required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
+              autocomplete="email"
+              placeholder="Enter your email"
+              class="input-style"
+              @input="clearMessages"
             />
           </div>
 
           <!-- Password -->
-          <div class="mb-5">
+          <div class="mt-5">
             <label
               for="password"
-              class="mb-2 block text-sm font-semibold text-stone-700"
+              class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
             >
               Password
             </label>
 
-            <input
-              id="password"
-              v-model="form.password"
-              type="password"
-              placeholder="****"
-              required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
-            />
+            <div class="relative">
+              <input
+                id="password"
+                v-model="form.password"
+                :type="showPassword ? 'text' : 'password'"
+                required
+                autocomplete="new-password"
+                placeholder="Enter your password"
+                class="input-style pr-20"
+                @input="clearMessages"
+              />
+
+              <button
+                type="button"
+                class="absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs uppercase tracking-[0.08em] text-stone-500 hover:text-[#2A4034]"
+                @click="showPassword = !showPassword"
+              >
+                {{ showPassword ? "Hide" : "Show" }}
+              </button>
+            </div>
           </div>
 
           <!-- Password Confirmation -->
-          <div class="mb-6">
+          <div class="mt-5">
             <label
               for="password_confirmation"
-              class="mb-2 block text-sm font-semibold text-stone-700"
+              class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
             >
-              Password Confirmation
+              Confirm Password
             </label>
 
-            <input
-              id="password_confirmation"
-              v-model="form.password_confirmation"
-              type="password"
-              placeholder="****"
-              required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-cyan-500 focus:ring-0"
-            />
+            <div class="relative">
+              <input
+                id="password_confirmation"
+                v-model="form.password_confirmation"
+                :type="showConfirmPassword ? 'text' : 'password'"
+                required
+                autocomplete="new-password"
+                placeholder="Confirm your password"
+                class="input-style pr-20"
+                @input="clearMessages"
+              />
+
+              <button
+                type="button"
+                class="absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs uppercase tracking-[0.08em] text-stone-500 hover:text-[#2A4034]"
+                @click="showConfirmPassword = !showConfirmPassword"
+              >
+                {{ showConfirmPassword ? "Hide" : "Show" }}
+              </button>
+            </div>
           </div>
 
           <!-- Gender -->
-          <div class="mb-6">
-            <span class="mb-3 block text-sm font-semibold text-stone-700">
+          <div class="mt-6">
+            <span
+              class="mb-3 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
+            >
               Gender
             </span>
 
@@ -140,9 +222,10 @@
                   v-model="form.gender"
                   type="radio"
                   name="gender"
-                  value="Male"
+                  value="male"
                   required
-                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#2A4034] focus:ring-[#3F5D4E]"
+                  @change="clearMessages"
                 />
 
                 <span>Male</span>
@@ -157,8 +240,9 @@
                   v-model="form.gender"
                   type="radio"
                   name="gender"
-                  value="Female"
-                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                  value="female"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#2A4034] focus:ring-[#3F5D4E]"
+                  @change="clearMessages"
                 />
 
                 <span>Female</span>
@@ -167,10 +251,10 @@
           </div>
 
           <!-- Birth Date -->
-          <div class="mb-6">
+          <div class="mt-6">
             <label
               for="birthdate"
-              class="mb-2 block text-sm font-semibold text-stone-700"
+              class="mb-2 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
             >
               Birth Date
             </label>
@@ -180,13 +264,16 @@
               v-model="form.birthdate"
               type="date"
               required
-              class="w-full border-0 border-b-2 border-stone-300 bg-transparent px-1 py-3 text-stone-700 outline-none transition focus:border-cyan-500 focus:ring-0"
+              class="input-style text-stone-700"
+              @input="clearMessages"
             />
           </div>
 
           <!-- Role -->
-          <div class="mb-8">
-            <span class="mb-3 block text-sm font-semibold text-stone-700">
+          <div class="mt-6">
+            <span
+              class="mb-3 block font-mono text-xs font-medium uppercase tracking-[0.12em] text-stone-500"
+            >
               Role
             </span>
 
@@ -200,9 +287,10 @@
                   v-model="form.role"
                   type="radio"
                   name="role"
-                  value="Teacher"
+                  value="teacher"
                   required
-                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#2A4034] focus:ring-[#3F5D4E]"
+                  @change="clearMessages"
                 />
 
                 <span>Teacher</span>
@@ -217,8 +305,9 @@
                   v-model="form.role"
                   type="radio"
                   name="role"
-                  value="Student"
-                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#204a74] focus:ring-[#204a74]"
+                  value="student"
+                  class="h-4 w-4 cursor-pointer border-stone-300 text-[#2A4034] focus:ring-[#3F5D4E]"
+                  @change="clearMessages"
                 />
 
                 <span>Student</span>
@@ -226,21 +315,22 @@
             </div>
           </div>
 
-          <!-- Submit Button -->
+          <!-- Submit -->
           <button
             type="submit"
-            class="w-full rounded-lg bg-[#204a74] px-5 py-3 font-semibold text-white transition duration-200 hover:bg-[#183957] focus:outline-none focus:ring-4 focus:ring-[#204a74]/20"
+            :disabled="isLoading"
+            class="mt-8 w-full rounded-lg bg-[#2A4034] px-5 py-3.5 font-mono text-sm font-medium uppercase tracking-[0.1em] text-[#F6F4EF] transition hover:bg-[#1F3027] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Sign Up
+            {{ isLoading ? "Creating Account..." : "Sign Up" }}
           </button>
 
           <!-- Login Link -->
-          <p class="mt-6 text-center text-sm text-stone-600">
+          <p class="mt-7 text-center text-sm text-stone-500">
             Already have an account?
 
             <router-link
               to="/login"
-              class="font-semibold text-[#204a74] hover:underline"
+              class="ml-1 font-semibold text-[#3F5D4E] transition hover:text-[#2A4034] hover:underline"
             >
               Sign In
             </router-link>
@@ -269,36 +359,106 @@ export default {
         birthdate: "",
         role: "",
       },
+
+      errorMessage: "",
+      successMessage: "",
+      isLoading: false,
+      showPassword: false,
+      showConfirmPassword: false,
     };
   },
 
   methods: {
     async register() {
+      this.errorMessage = "";
+      this.successMessage = "";
+
+      if (this.form.password !== this.form.password_confirmation) {
+        this.errorMessage =
+          "Password and password confirmation do not match.";
+
+        return;
+      }
+
+      this.isLoading = true;
+
       try {
         const response = await api.post("/register", this.form);
 
         console.log(response.data);
 
-        alert("Register success");
+        this.successMessage =
+          response.data?.message ||
+          "Registration completed successfully. Redirecting to login...";
 
-        this.$router.push("/login");
+        this.resetForm();
+
+        setTimeout(() => {
+          this.$router.push("/login");
+        }, 2000);
       } catch (error) {
         console.log(error.response?.data);
 
         if (error.response?.status === 422) {
-          alert(
-            Object.values(error.response.data.errors)
+          const errors = error.response?.data?.errors;
+
+          if (errors) {
+            this.errorMessage = Object.values(errors)
               .flat()
-              .join("\n")
-          );
+              .join(" ");
+          } else {
+            this.errorMessage =
+              "Please check the entered information.";
+          }
         } else {
-          alert(
-            error.response?.data?.message || "Register failed"
-          );
+          this.errorMessage =
+            error.response?.data?.message ||
+            "Registration failed. Please try again.";
         }
+      } finally {
+        this.isLoading = false;
       }
+    },
+
+    clearMessages() {
+      this.errorMessage = "";
+      this.successMessage = "";
+    },
+
+    resetForm() {
+      this.form = {
+        firstname: "",
+        lastname: "",
+        email: "",
+        password: "",
+        password_confirmation: "",
+        gender: "",
+        birthdate: "",
+        role: "",
+      };
     },
   },
 };
 </script>
-```
+
+<style scoped>
+.input-style {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e2dfd6;
+  background-color: #f6f4ef;
+  padding: 0.75rem 1rem;
+  color: #1f2421;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-style::placeholder {
+  color: #a8a29e;
+}
+
+.input-style:focus {
+  border-color: #3f5d4e;
+  box-shadow: 0 0 0 2px rgb(63 93 78 / 20%);
+}
+</style>
